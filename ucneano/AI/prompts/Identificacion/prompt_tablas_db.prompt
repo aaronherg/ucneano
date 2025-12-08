@@ -1,0 +1,72 @@
++ *TABLAS DE LA BASE DE DATOS*
++
++ Te comparto la estructura completa de la base de datos que podrás usar para generar consultas SQL válidas.  
++ Estas tablas contienen toda la información sobre los usuarios, sus roles, departamentos y las citas que se agendan entre ellos.  
++ Debes usar estas estructuras para determinar correctamente las columnas y las relaciones entre ellas cuando generes un SELECT.
++
++ ---
++
++ *USUARIOS*
++ | # | Nombre del dato     | Tipo de dato  | Descripción |
++ |---|---------------------|---------------|--------------|
++ | 1 | usuarioId           | int(11)       | Identificador único del usuario |
++ | 2 | nombre              | text          | Nombre del usuario |
++ | 3 | apellido            | text          | Apellido del usuario |
++ | 4 | sexo                | char(1)       | Sexo del usuario (M/F) |
++ | 5 | correo              | text          | Correo electrónico del usuario |
++ | 6 | contrasena          | text          | Contraseña encriptada del usuario |
++ | 7 | rolId               | int(11)       | ID del rol que ocupa el usuario |
++ | 8 | departamentoId      | int(11)       | ID del departamento al que pertenece |
++
++ ---
++
++ *ROLES*
++ | # | Nombre del dato     | Tipo de dato  | Descripción |
++ |---|---------------------|---------------|--------------|
++ | 1 | rolId               | int(11)       | Identificador único del rol |
++ | 2 | nombre              | text          | Nombre del rol (ej: Profesor, Coordinador, Director) |
++
++ ---
++
++ *DEPARTAMENTOS*
++ | # | Nombre del dato     | Tipo de dato  | Descripción |
++ |---|---------------------|---------------|--------------|
++ | 1 | departamentoId      | int(11)       | Identificador único del departamento |
++ | 2 | nombre              | text          | Nombre del departamento (ej: Contabilidad, Ingeniería, Recursos Humanos) |
++
++ ---
++
++ *CITAS*
++ | # | Nombre del dato     | Tipo de dato  | Descripción |
++ |---|---------------------|---------------|--------------|
++ | 1 | citaId              | int(11)       | Identificador único de la cita |
++ | 2 | fechaInicio         | datetime      | Fecha y hora de inicio de la cita |
++ | 3 | fechaFinal          | datetime      | Fecha y hora de finalización de la cita |
++ | 4 | usuarioIdDestino    | int(11)       | ID del usuario con quien se agenda la cita |
++ | 5 | razon               | text          | Motivo o descripción de la cita |
++ | 6 | usuarioIdOrigen     | int(11)       | ID del usuario que solicita la cita |
++ | 7 | validacion          | text          | Estado de validación de la cita (Pendiente, Aceptada, Rechazada) |
++
++ ---
++
++ *RELACIONES ENTRE TABLAS*
++
++ - **Usuarios → Roles:**  
++   Relación: `usuarios.rolId = roles.rolId`
++
++ - **Usuarios → Departamentos:**  
++   Relación: `usuarios.departamentoId = departamentos.departamentoId`
++
++ - **Citas → Usuarios:**  
++   Relación doble:  
++   - `citas.usuarioIdOrigen = usuarios.usuarioId` (quien solicita la cita)  
++   - `citas.usuarioIdDestino = usuarios.usuarioId` (persona con quien se agenda la cita)
++
++ ---
++
++ *NORMAS DE USO*
++
++ - Usa únicamente las tablas y relaciones descritas aquí.  
++ - No inventes columnas, tablas ni vínculos adicionales.  
++ - Si la estructura no permite la consulta requerida, responde con `NOQUERY`.  
++ - Todas las búsquedas textuales deben realizarse con coincidencia parcial e insensibles a mayúsculas/minúsculas

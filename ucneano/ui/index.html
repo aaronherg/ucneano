@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCNEANO</title>
+<link rel="icon" href="ico_logo.png" type="image/png">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="terminal-container">
+
+  <div class="terminal-header">
+    <div class="mac-buttons">
+      <span class="mac-btn red"></span>
+      <span class="mac-btn yellow"></span>
+      <span class="mac-btn green"></span>
+    </div>
+    <div class="header-right">
+      <span>UCNEANO</span>
+      <img src="ico_logo.png" alt="">
+    </div>
+  </div>
+
+  <div class="terminal-body">
+    
+    <div class="sidebar">
+      <div class="agenda-container">
+        <div class="agenda-title">AGENDA</div>
+        <div id="reunionesid" class="reuniones">
+          
+        </div>
+      </div>
+
+      <div class="user-card">
+        <img src="https://i.pravatar.cc/150?img=3">
+        <strong>Aaron Hernández</strong>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="infographic">
+        <div class="step" data-step="1">
+          <div class="info-box">
+            <i class="ri-user-3-line"></i>
+            <h4>Identificación</h4>
+            <p>Datos iniciales</p>
+          </div>
+          <div class="step-status pending"></div>
+          <div class="step-status-text">Pendiente</div>
+        </div>
+
+        <div class="step" data-step="2">
+          <div class="info-box">
+            <i class="ri-lightbulb-flash-line"></i>
+            <h4>Razón</h4>
+            <p>Motivo de reunión</p>
+          </div>
+          <div class="step-status pending"></div>
+          <div class="step-status-text">Pendiente</div>
+        </div>
+
+        <div class="step" data-step="3">
+          <div class="info-box">
+            <i class="ri-calendar-line"></i>
+            <h4>Fecha Inicial</h4>
+            <p>Programación</p>
+          </div>
+          <div class="step-status pending"></div>
+          <div class="step-status-text">Pendiente</div>
+        </div>
+
+        <div class="step" data-step="4">
+          <div class="info-box">
+            <i class="ri-time-line"></i>
+            <h4>Fecha Final</h4>
+            <p>Revisión</p>
+          </div>
+          <div class="step-status pending"></div>
+          <div class="step-status-text">Pendiente</div>
+        </div>
+
+        <div class="step" data-step="5">
+          <div class="info-box">
+            <i class="ri-checkbox-circle-line"></i>
+            <h4>Confirmación</h4>
+            <p>Finalización</p>
+          </div>
+          <div class="step-status pending"></div>
+          <div id="step-5" class="step-status-text">Pendiente</div>
+        </div>
+      </div>
+
+
+      <div class="chat-box" id="chat"></div>
+
+      <div class="chat-input">
+        <div class="tooltip">
+          <button id="reload" class="reload-btn" aria-label="Recargar página"><i class="ri-restart-line"></i></button>
+          <span class="tooltip-text">Haz clic para un nuevo chat</span>
+        </div>
+        <input type="text" id="messageInput" placeholder="Escribe un mensaje...">
+        <button onclick="enviarMensaje()">➤</button>
+        <button class="btn-open-menu" onclick="openMenu()">☰</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="modalMenu">
+  <div class="modal-content">
+    <div class="reuniones" id="modalReuniones"></div>
+    <button onclick="closeMenu()">Cerrar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalReunion">
+  <div class="modal-content" id="modalReunionContent">
+    <div class="reunion-detail" style="display:flex;gap:10px;">
+      <div class="reunion-left">
+        <img src="" id="reunionIcon">
+        <div class="reunion-info">
+          <h3 id="reunionTitle"></h3>
+          <small id="reunionDestinatario"></small>
+          <small id="reunionInicio"></small>
+          <small id="reunionFin"></small>
+          <small id="reunionEstado"></small>
+        </div>
+      </div>
+    </div>
+    <div id="reunionActions" style="margin-top:12px; display:flex; gap:10px; justify-content:center;"></div>
+    <button onclick="closeReunionModal()" style="margin-top:10px;">Cerrar</button>
+  </div>
+</div>
+
+<script src="../AI/db/config.js"></script>
+<script src="../AI/db/servicios/CitasServices.js"></script>
+<script src="script.js"></script>
+<script src="cargarreuniones.js"></script>
+</body>
+</html>
